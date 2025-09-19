@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Lost & Found Portal</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("https://cache.careers360.mobi/media/article_images/2024/6/20/AKGEC-Ghaziabad.jpg") no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+    }
+
+    /* Dark overlay for readability */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(44, 62, 80, 0.85);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 3px solid #27ae60;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    header h2 {
+      margin: 5px 0 0 0;
+      font-size: 20px;
+      font-weight: 400;
+      color: #f1c40f;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 30px auto;
+      background: rgba(255,255,255,0.95);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, textarea, select {
+      width: 95%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #219150;
+      transform: scale(1.05);
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .search-box {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .search-box input {
+      width: 70%;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+    }
+
+    .section {
+      margin-top: 25px;
+    }
+
+    .item {
+      background: #f4f6f9;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-left: 6px solid #3498db;
+      border-radius: 6px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.15);
+      animation: fadeIn 0.6s ease-in-out;
+      position: relative;
+    }
+
+    .item h3 {
+      margin: 0;
+      color: #2c3e50;
+    }
+
+    .item p {
+      margin: 5px 0;
+      color: #555;
+    }
+
+    .btns {
+      margin-top: 8px;
+    }
+
+    .resolve-btn {
+      background: #e74c3c;
+    }
+    .resolve-btn:hover {
+      background: #c0392b;
+    }
+
+    .contact-btn {
+      background: #2980b9;
+    }
+    .contact-btn:hover {
+      background: #1f5f8d;
+    }
+
+    .contact-info {
+      display: none;
+      margin-top: 8px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>College Lost & Found Portal 🎒📱</h1>
+    <h2>Ajay Kumar Garg Engineering College, Ghaziabad</h2>
+    <p>Report items, contact owners, and resolve with a PIN.</p>
+  </header>
+
+  <div class="container">
+    <h2>📝 Submit an Item</h2>
+    <form id="itemForm">
+      <label for="type">Item Type:</label>
+      <select id="type">
+        <option value="lost">Lost</option>
+        <option value="found">Found</option>
+      </select>
+
+      <label for="itemName">Item Name:</label>
+      <input type="text" id="itemName" placeholder="e.g., Bag, Phone, ID Card">
+
+      <label for="description">Description:</label>
+      <textarea id="description" rows="3" placeholder="Enter details (color, location, etc.)"></textarea>
+
+      <label for="contact">Your Contact (phone/email):</label>
+      <input type="text" id="contact" placeholder="Enter your contact">
+
+      <label for="pin">Set a Secret PIN (for resolving later):</label>
+      <input type="password" id="pin" placeholder="Choose a secret PIN">
+
+      <div class="error" id="errorMsg"></div>
+      <button type="submit">Post Item</button>
+    </form>
+
+    <!-- Search Box -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Search items by name...">
+    </div>
+
+    <!-- Sections -->
+    <div class="columns">
+      <div class="section" id="lostItems">
+        <h2>❌ Lost Items</h2>
+      </div>
+      <div class="section" id="foundItems">
+        <h2>✅ Found Items</h2>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("itemForm");
+    const itemName = document.getElementById("itemName");
+    const description = document.getElementById("description");
+    const contact = document.getElementById("contact");
+    const pin = document.getElementById("pin");
+    const errorMsg = document.getElementById("errorMsg");
+    const type = document.getElementById("type");
+
+    const lostItems = document.getElementById("lostItems");
+    const foundItems = document.getElementById("foundItems");
+    const searchInput = document.getElementById("searchInput");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nameValue = itemName.value.trim();
+      const descValue = description.value.trim();
+      const contactValue = contact.value.trim();
+      const pinValue = pin.value.trim();
+      const typeValue = type.value;
+
+      if (nameValue === "" || descValue === "" || contactValue === "" || pinValue === "") {
+        errorMsg.textContent = "⚠️ Please fill in all fields.";
+        return;
+      }
+
+      errorMsg.textContent = "";
+
+      const itemDiv = document.createElement("div");
+      itemDiv.classList.add("item");
+      itemDiv.setAttribute("data-name", nameValue.toLowerCase());
+      itemDiv.setAttribute("data-pin", pinValue);
+
+      itemDiv.innerHTML = `
+        <h3>${typeValue === "lost" ? "🔎 Lost:" : "📢 Found:"} ${nameValue}</h3>
+        <p>${descValue}</p>
+        <div class="btns">
+          <button class="contact-btn">📞 Contact Owner</button>
+          <button class="resolve-btn">Mark Resolved</button>
+        </div>
+        <p class="contact-info">Contact: ${contactValue}</p>
+      `;
+
+      // Show contact info only when button clicked
+      itemDiv.querySelector(".contact-btn").addEventListener("click", function() {
+        const contactInfo = itemDiv.querySelector(".contact-info");
+        contactInfo.style.display = "block";
+      });
+
+      // Secure resolve with PIN
+      itemDiv.querySelector(".resolve-btn").addEventListener("click", function() {
+        const enteredPin = prompt("Enter your PIN to resolve:");
+        if (enteredPin === pinValue) {
+          alert("✅ Item resolved successfully!");
+          itemDiv.remove();
+        } else {
+          alert("❌ Incorrect PIN. You cannot resolve this item.");
+        }
+      });
+
+      // Append
+      if (typeValue === "lost") {
+        lostItems.appendChild(itemDiv);
+      } else {
+        foundItems.appendChild(itemDiv);
+      }
+
+      // Clear form
+      itemName.value = "";
+      description.value = "";
+      contact.value = "";
+      pin.value = "";
+    });
+
+    // Search
+    searchInput.addEventListener("input", function() {
+      const query = searchInput.value.toLowerCase();
+      const allItems = document.querySelectorAll(".item");
+      allItems.forEach(item => {
+        const itemName = item.getAttribute("data-name");
+        item.style.display = itemName.includes(query) ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
